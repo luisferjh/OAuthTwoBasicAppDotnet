@@ -1,0 +1,28 @@
+@OAuthTwo_HostAddress = http://localhost:5109
+@AccessToken = pega_tu_token_aqui
+@SessionCookie = pega_tu_cookie_aqui
+
+GET {{OAuthTwo_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+
+# Iniciar flujo de Login con Google (Usualmente se hace desde el navegador para los redireccionamientos)
+GET {{OAuthTwo_HostAddress}}/auth/login
+Accept: text/html
+
+###
+
+# Endpoint protegido (Si configuras Bearer tokens o lo envías directamente)
+GET {{OAuthTwo_HostAddress}}/api/items/
+Authorization: Bearer {{AccessToken}}
+Accept: application/json
+
+###
+
+# Endpoint protegido usando la Cookie de Sesión generada por Google/Cookies
+GET {{OAuthTwo_HostAddress}}/api/items/
+Cookie: .AspNetCore.Cookies={{SessionCookie}}
+Accept: application/json
+
+###
